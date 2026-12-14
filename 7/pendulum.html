@@ -103,13 +103,13 @@ button:focus-visible, input:focus-visible { outline: rgb(247, 200, 125) solid 3p
   </ol>
   <p class="lab-note"><strong>Що записати для кожного запуску:</strong> довжину, масу, час 10 коливань і період. Період — це час одного повного коливання: поділи виміряний час на 10.</p>
 
-  <h3>Порівняй і зроби висновок</h3>
+  <h3>Електронний звіт</h3><style>.report input,.report textarea{width:100%;background:#111d28;color:#eef6ff;border:1px solid #587386;border-radius:6px;padding:8px;font:inherit}.report label{display:block;margin:10px 0}.report table{width:100%;border-collapse:collapse;font-size:.85rem}.report td,.report th{padding:4px;text-align:center;border-bottom:1px solid #345064}.report button{padding:10px;background:#81eed1;color:#10252c;border:0;border-radius:8px;font:inherit;cursor:pointer}.report input[type=number]{min-width:0;padding:5px}</style><div class="report"><label>Прізвище та ім’я, клас <input id="student"></label><label>Моя гіпотеза <textarea id="hyp" rows="2"></textarea></label><table><thead><tr><th>№</th><th>L, см</th><th>m, г</th><th>Час 10 кол., с</th><th>T, с</th></tr></thead><tbody id="measure"></tbody></table><p><button id="record" disabled>Записати вимірювання</button> <button id="clearRows">Очистити таблицю</button></p><p class="small">Період обчисли самостійно: час 10 коливань поділи на 10.</p></div>
   <ul>
     <li>У дослідах 1 і 2 що ти змінив, а що залишив незмінним? Чи змінився період?</li>
     <li>Порівняй досліди 2 і 3: у скільки разів збільшилась довжина? А період?</li>
     <li>Який параметр вплинув на період у цій моделі? На які вимірювання ти спираєшся? Чи справдилося твоє припущення?</li>
   </ul>
-</section>
+<div class="report"><label>Порівняння дослідів 1 і 2<textarea id="compare1" rows="2"></textarea></label><label>Порівняння дослідів 2 і 3<textarea id="compare2" rows="2"></textarea></label><label>Мій висновок<textarea id="conclusion" rows="3"></textarea></label><button id="exportReport">Зберегти звіт</button></div></section>
 </main>
 <script>'use strict';
 const by=id=>document.getElementById(id);
@@ -153,4 +153,5 @@ reset.addEventListener('click',()=>startOver('Можеш повторити до
 for(const control of [l,m])control.addEventListener('input',()=>startOver('Параметр змінено. Натисни «Пуск».'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){run=false;last=0;cancelAnimationFrame(frame);by('status').textContent='На паузі.';paint();}});
 paint();
+const record=by('record'),measure=by('measure');function syncRecord(){record.disabled=!end||record.dataset.saved==='yes'};const observer=new MutationObserver(syncRecord);observer.observe(by('cycles'),{childList:true,subtree:true});for(const c of [l,m,reset,play])c.addEventListener('click',()=>{if(!end)record.dataset.saved='no';syncRecord()});for(const c of [l,m])c.addEventListener('input',()=>{record.dataset.saved='no';syncRecord()});record.onclick=()=>{if(!end)return;const tr=measure.insertRow();[measure.rows.length,l.value,m.value,elapsed.toFixed(2)].forEach(v=>tr.insertCell().textContent=v);const inp=document.createElement('input');inp.type='number';inp.step='0.01';inp.min='0';inp.setAttribute('aria-label','Обчислений період, секунди');tr.insertCell().append(inp);record.dataset.saved='yes';syncRecord()};by('clearRows').onclick=()=>{if(confirm('Очистити всі вимірювання?')){measure.replaceChildren();record.dataset.saved='no';syncRecord()}};by('exportReport').onclick=()=>{const lines=['Маятник — електронний лабораторний звіт','Учень: '+by('student').value,'Гіпотеза: '+by('hyp').value,'№ | L, см | m, г | час 10 кол., с | T, с',...Array.from(measure.rows).map(tr=>Array.from(tr.cells).map(td=>td.querySelector('input')?.value??td.textContent).join(' | ')),'Порівняння 1 і 2: '+by('compare1').value,'Порівняння 2 і 3: '+by('compare2').value,'Висновок: '+by('conclusion').value];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='pendulum-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 </script></body></html>
