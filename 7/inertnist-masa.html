@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d192b"><title>Інертність тіла. Маса — Фізика 7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d192b;color:#f4f7fd;font:1rem/1.55 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,48px)}header p,.eyebrow{color:#7ce5d0;font-weight:700}.eyebrow{font-size:.9rem;letter-spacing:.09em}h1{font-size:clamp(2.2rem,6vw,4.7rem);letter-spacing:-.05em;line-height:1;margin:.3em 0}h2{line-height:1.15;font-size:clamp(1.5rem,3vw,2.15rem);margin-top:0}header .intro{color:#bfcce0;max-width:65ch;font-weight:400}nav,.controls,.weights{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}a,button{font:inherit;padding:.6rem .95rem;border-radius:10px;border:1px solid #57718c;background:#20354f;color:#fff;cursor:pointer;text-decoration:none}a:hover,button:hover{background:#2b496b}button.primary{background:#7ce5d0;color:#0d192b;font-weight:750;border-color:#7ce5d0}:focus-visible{outline:3px solid #ffce83;outline-offset:4px}.panel{background:#15243a;border:1px solid #304960;border-radius:22px;margin:24px 0;padding:clamp(14px,3vw,30px)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;align-items:center}.stage{background:#0b1627;border:1px solid #304960;border-radius:14px;padding:12px;color:#dbe6f6}.track{height:64px;position:relative;border-bottom:3px solid #486079;margin-bottom:8px}.cart{position:absolute;bottom:6px;left:0;width:48px;height:21px;border-radius:6px;background:#7ce5d0}.cart.heavy{background:#ffce83}.cart::before,.cart::after{content:"";position:absolute;width:10px;height:10px;border-radius:100%;bottom:-7px;background:#c1d4eb}.cart::before{left:6px}.cart::after{right:6px}.cargo{position:absolute;bottom:20px;left:8px;width:32px;background:#ea9a57;border-radius:4px 4px 0 0}.readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readouts div{background:#1c2e48;padding:8px;border-radius:8px}.value{display:block;font-weight:750;color:#7ce5d0}input[type=range]{width:100%;accent-color:#7ce5d0;display:block;margin:.5rem 0 1rem}.note{border-left:4px solid #7ce5d0;padding-left:12px;color:#dbe6f6}.balance{height:176px;position:relative;overflow:hidden}.post{position:absolute;left:calc(50% - 5px);top:72px;width:10px;height:96px;background:#57718c}.beam{position:absolute;left:12%;width:76%;top:70px;height:6px;background:#7ce5d0;border-radius:4px;transition:transform .25s}.pan{position:absolute;top:6px;min-width:68px;width:32%;text-align:center;padding:20px 2px 6px;border-bottom:5px solid #ffce83;font-weight:750}.pan:first-child{left:0}.pan:last-child{right:0}.weight[aria-pressed=true]{background:#ffce83;color:#15243a}.muted{color:#bfcce0}footer{color:#bfcce0}@media(max-width:700px){.grid{grid-template-columns:1fr;gap:8px}}@media(prefers-reduced-motion:reduce){.beam{transition:none}}
+</style></head>
+<body><main>
+<header><p class="eyebrow">ФІЗИКА · 7 КЛАС · §16</p><h1>Інертність тіла. Маса</h1><p class="intro">Чому порожній візок легше розігнати, ніж навантажений? Порівняй їхній рух, зміни вантаж і з’ясуй, як вимірюють масу.</p>
+<nav aria-label="Досліди"><a href="#compare">Порівняти візки</a><a href="#mass">Змінити вантаж</a><a href="#scales">Урівноважити терези</a></nav></header>
+<section class="panel" id="compare"><div class="grid"><div><h2>Однакова дія, різна зміна швидкості</h2><p>Обидва візки спочатку стоять. Двигуни штовхають їх з однаковою силою протягом 2 секунд. У моделі тертям нехтуємо.</p><div class="controls"><button class="primary" id="start">Запустити дослід</button><button id="reset">Спочатку</button></div></div>
+<div class="stage"><div>Порожній візок · 1 кг</div><div class="track"><div class="cart" id="light"></div></div><div>Візок із вантажем · <span id="heavyLabel">2 кг</span></div><div class="track"><div class="cart heavy" id="heavy"><div class="cargo" id="cargo"></div></div></div><p>Час дії: <strong id="time">0,00 с</strong></p><div class="readouts"><div>Порожній<span class="value" id="vLight">0,00 м/с</span></div><div>Із вантажем<span class="value" id="vHeavy">0,00 м/с</span></div></div></div></div>
+<p class="note"><strong>Інертність</strong> — властивість тіла, що проявляється в тому, як змінюється його швидкість під дією інших тіл. За однакової дії більша маса означає меншу зміну швидкості за той самий час.</p></section>
+<section class="panel" id="mass"><div class="grid"><div><h2>Що зміниться, якщо додати вантаж?</h2><p>Зміни масу другого візка. Прогноз швидкостей через 2 секунди оновлюється відразу. Потім порівняй прогноз із рухом.</p></div><div><label for="slider">Загальна маса другого візка · <strong id="massLabel">2 кг</strong></label><input id="slider" type="range" min="1" max="4" step="0.5" value="2"><p id="prediction"></p><button id="repeat">Показати рух візків</button></div></div>
+<p class="note"><strong>Маса</strong> — міра інертності тіла. Позначаємо її <i>m</i>, основна одиниця СІ — кілограм (кг). За однакової маси й однакової дії обидва візки змінюють швидкість однаково.</p></section>
+<section class="panel" id="scales"><div class="grid"><div><h2>Як виміряти масу?</h2><p>На лівій шальці лежить вантаж. Натискай на гирі, щоб покласти їх на праву шальку або зняти. Терези мають однакові плечі.</p><div class="weights" id="weights" aria-label="Гирі"></div><button id="clear">Зняти всі гирі</button></div>
+<div class="stage"><div class="balance" aria-hidden="true"><div class="post"></div><div class="beam" id="beam"><div class="pan">Вантаж</div><div class="pan" id="pan">0 г</div></div></div><p id="balanceText" role="status"></p></div></div>
+<p class="note">Коли шальки зрівноважені, маса вантажу дорівнює сумі мас гир. Один кілограм містить 1000 грамів.</p></section>
+<footer>На уроці простежте, як одна й та сама дія змінює рух тіл різної маси, а потім покажіть, як цю величину виміряти.</footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const number = (value, digits = 0) => value.toLocaleString('uk-UA', {
+  maximumFractionDigits: digits || 1, minimumFractionDigits: digits
+});
+const duration = 2;
+const force = 2;
+const speed = (mass, time) => force * time / mass;
+let frame;
+const mass = () => Number(el('slider').value);
+function paint(time) {
+  el('time').textContent = number(time, 2) + ' с';
+  for (const [cart, reading, cartMass] of [['light', 'vLight', 1], ['heavy', 'vHeavy', mass()]]) {
+    const fraction = (time / duration) ** 2 / cartMass;
+    el(cart).style.left = 'calc((100% - 48px) * ' + fraction + ')';
+    el(reading).textContent = number(speed(cartMass, time), 2) + ' м/с';
+  }
+}
+function reset() {
+  cancelAnimationFrame(frame);
+  paint(0);
+}
+function start() {
+  reset();
+  let origin;
+  function animate(timestamp) {
+    origin ??= timestamp;
+    const time = Math.min(duration, (timestamp - origin) / 1000);
+    paint(time);
+    if (time < duration) frame = requestAnimationFrame(animate);
+  }
+  frame = requestAnimationFrame(animate);
+}
+function showMass() {
+  reset();
+  const label = number(mass()) + ' кг';
+  el('massLabel').textContent = label;
+  el('heavyLabel').textContent = label;
+  el('cargo').style.height = (mass() - 1) * 7 + 'px';
+  el('prediction').textContent = 'Через 2 с: порожній візок — 4,00 м/с, другий — ' + number(speed(mass(), duration), 2) + ' м/с.';
+}
+el('start').onclick = start;
+el('reset').onclick = reset;
+el('slider').oninput = showMass;
+el('repeat').onclick = () => { el('compare').scrollIntoView(); start(); };
+const target = 750;
+const weights = [50, 100, 200, 500, 1000].map(grams => {
+  const button = document.createElement('button');
+  button.className = 'weight';
+  button.textContent = number(grams) + ' г';
+  button.setAttribute('aria-pressed', 'false');
+  button.onclick = () => {
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') === 'false'));
+    balance();
+  };
+  el('weights').append(button);
+  return {grams, button};
+});
+function balance() {
+  const total = weights.reduce((sum, {grams, button}) =>
+    sum + (button.getAttribute('aria-pressed') === 'true' ? grams : 0), 0);
+  const difference = total - target;
+  el('beam').style.transform = 'rotate(' + Math.max(-12, Math.min(12, difference / 42)) + 'deg)';
+  el('pan').textContent = number(total) + ' г';
+  el('balanceText').textContent = difference === 0
+    ? 'Рівновага. Маса вантажу 750 г, або 0,75 кг.'
+    : 'На правій шальці ' + number(total) + ' г. Нижче ' + (difference < 0 ? 'ліва' : 'права') + ' шалька.';
+}
+el('clear').onclick = () => {
+  weights.forEach(({button}) => button.setAttribute('aria-pressed', 'false'));
+  balance();
+};
+showMass();
+balance();
+</script></body></html>
